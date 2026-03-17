@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras - RAPIDEX</title>
+    <link rel="icon" href="assets/icon.gif" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+    <!-- Overlay do Carrinho -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <div class="container-main">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/logo2.gif" alt="RAPIDEX Logo" class="logo-img">
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Pesquisar..." class="search-input">
+                    <button class="search-btn"></button>
+                </div>
+                <div class="header-icons">
+                    <div class="location-section">
+                        <img src="assets/icons/location-dot-solid-full.svg" alt="Localização" class="location-icon">
+                        <span class="icon-text">Localize a nossa loja</span>
+                    </div>
+                    <div class="user-icons">
+                        <div class="cart-icon-wrapper">
+                            <a href="#" class="icon-link cart-icon" title="Carrinho de compras"
+                                onclick="openCartModal(); return false;">
+                                <img src="assets/icons/cart.svg" alt="Carrinho">
+                                <span class="cart-badge">0</span>
+                            </a>
+                            <!-- Modal Carrinho -->
+                            <div id="cartModal" class="cart-modal">
+                                <div class="cart-modal-content">
+                                    <div class="cart-modal-header">
+                                        <h2>Carrinho</h2>
+                                        <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+                                    </div>
+                                    <div class="cart-modal-body">
+                                        <div id="cartItems" class="cart-items">
+                                            <!-- Itens do carrinho serão adicionados aqui -->
+                                        </div>
+                                    </div>
+                                    <div class="cart-modal-footer">
+                                        <p id="cartCount" class="cart-count">0 produtos no carrinho</p>
+                                        <a href="cart.html" class="btn-view-cart">Ver Carrinho Completo</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="login.html" class="icon-link user-icon" title="Minha conta">
+                            <img src="assets/icons/user-solid-full.svg" alt="Utilizador">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Carrinho -->
+        <div class="cart-container">
+            <div class="cart-header">
+                <h1>Carrinho de Compras</h1>
+                <a href="index.html" class="btn-continue-shopping">← Continuar comprando</a>
+            </div>
+
+            <div class="cart-content">
+                <div class="cart-items-section">
+                    <div id="cartItemsList" class="cart-items-list">
+                        <!-- Itens do carrinho serão renderizados aqui -->
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Resumo do Pedido</h3>
+
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="summarySubtotal">0,00 AOA</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Envio:</span>
+                            <span id="summarShipping">A calcular...</span>
+                        </div>
+
+                        <div class="summary-row discount">
+                            <span>Desconto:</span>
+                            <span id="summaryDiscount">0,00 AOA</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="summaryTotal">0,00 AOA</span>
+                        </div>
+
+                        <button class="btn-checkout" onclick="proceedToCheckout()">Prosseguir para o Pagamento</button>
+
+                        <button class="btn-clear-cart" onclick="clearCartConfirm()">Limpar Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo2.gif" alt="RAPIDEX" class="footer-logo-img">
+                    </div>
+                    <p class="footer-text">Lorem ipsum is simply dummy text of the printing and typesetting industry.
+                        Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown
+                        printer took a galley of type and scrambled it to make a type specimen book.</p>
+                    <div class="footer-social">
+                        <a href="#facebook" class="social-icon" title="Facebook">
+                            <img src="assets/icons/facebook.svg" alt="Facebook">
+                        </a>
+                        <a href="#instagram" class="social-icon" title="Instagram">
+                            <img src="assets/icons/instagram.svg" alt="Instagram">
+                        </a>
+                        <a href="#tiktok" class="social-icon" title="TikTok">
+                            <img src="assets/icons/tiktok.svg" alt="TikTok">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li>● Fraldas</li>
+                        <li>● Biberões</li>
+                        <li>● Leite infantil</li>
+                        <li>● Toalhitas húmidas</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>KUKULA</h4>
+                    <ul>
+                        <li>● K. Início</li>
+                        <li>● K. Crescer</li>
+                        <li>● K. Activo</li>
+                        <li>● K. Desfralde</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CONTACTOS</h4>
+                    <p>922743620<br>929450227</p>
+                    <p>info@rapidex.com<br>comercial@rapidex.com</p>
+                    <p>Rua 20, Bairro Cassenda<br>Luanda, Angola</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAPIDEX. Todos os direitos reservados.</p>
+                <p>Termos de Uso | Política de Privacidade | Entregas e Cancelamentos</p>
+            </div>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/produtos.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderFullCart();
+        });
+
+        function renderFullCart() {
+            const cartItemsList = document.getElementById('cartItemsList');
+
+            if (cart.items.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="empty-cart">
+                        <p>Seu carrinho está vazio</p>
+                        <p>Adicione produtos para começar suas compras.</p>
+                        <a href="index.html" class="btn-back-home">Voltar à Loja</a>
+                    </div>
+                `;
+                document.querySelector('.cart-summary').style.display = 'none';
+                return;
+            }
+
+            cartItemsList.innerHTML = cart.items.map(item => {
+                const tipo = (item.tipo === 'servico' || item.tipo === 'serviço' || item.tipo_produto === 'servico' || item.tipo_produto === 'serviço') ? 'Serviço' : 'Produto';
+                const tipoClass = tipo === 'Serviço' ? 'badge-servico' : 'badge-produto';
+                const maxQtd = item.maxQtd || 999;
+                const isOutOfStock = maxQtd === 0;
+                const isMaxQuantity = item.quantity >= maxQtd;
+
+                return `
+                <div class="cart-item-full" style="${isOutOfStock ? 'opacity: 0.6;' : ''}">
+                    <div class="item-image">
+                        <span class="product-badge ${tipoClass}">${tipo}</span>
+                        <img src="${item.imagem_url || 'assets/placeholder.svg'}" alt="${item.nome}" style="${isOutOfStock ? 'filter: grayscale(1);' : ''}">
+                    </div>
+                    <div class="item-details">
+                        <h4>${item.nome}</h4>
+                        <p class="item-price">${parseFloat(item.preco).toLocaleString('pt-PT', { style: 'currency', currency: 'AOA' })}</p>
+                        ${isOutOfStock ? '<p style="color: #e74c3c; font-weight: 600; font-size: 12px; margin: 4px 0 0 0;">SEM STOCK</p>' : ''}
+                    </div>
+                    <div class="item-quantity">
+                        <button onclick="cart.updateQuantity('${item.id}', ${(item.quantity || 1) - 1})" ${isOutOfStock ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>−</button>
+                        <input type="number" value="${item.quantity || 1}" readonly>
+                        <button onclick="cart.updateQuantity('${item.id}', ${(item.quantity || 1) + 1})" ${isOutOfStock || isMaxQuantity ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>+</button>
+                    </div>
+                    <div class="item-total">
+                        <p>${(parseFloat(item.preco) * (item.quantity || 1)).toLocaleString('pt-PT', { style: 'currency', currency: 'AOA' })}</p>
+                    </div>
+                    <button class="btn-remove" onclick="cart.removeProduct('${item.id}')"><img src="assets/icons/trash.svg" alt="Remover"></button>
+                </div>
+            `;
+            }).join('');
+
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            const hasProducts = cart.items.some(item => !(item.tipo === 'servico' || item.tipo === 'serviço' || item.tipo_produto === 'servico' || item.tipo_produto === 'serviço'));
+            const subtotal = cart.getProductsTotalPrice(); // Apenas produtos
+            const servicesTotal = cart.getServicesTotalPrice();
+
+            // Entrega só se houver produtos físicos e for < 5000
+            const shipping = (hasProducts && subtotal < 5000) ? 500 : 0;
+            const total = subtotal + shipping;
+
+            document.getElementById('summarySubtotal').textContent = subtotal.toLocaleString('pt-PT', { style: 'currency', currency: 'AOA' });
+            document.getElementById('summarShipping').textContent = shipping === 0 ? 'GRÁTIS' : shipping.toLocaleString('pt-PT', { style: 'currency', currency: 'AOA' });
+            document.getElementById('summaryTotal').textContent = total.toLocaleString('pt-PT', { style: 'currency', currency: 'AOA' });
+
+            // Adicionar aviso se houver serviços
+            const summaryDiv = document.querySelector('.cart-summary');
+            let serviceNotice = document.getElementById('serviceNotice');
+
+            if (servicesTotal > 0) {
+                if (!serviceNotice) {
+                    serviceNotice = document.createElement('div');
+                    serviceNotice.id = 'serviceNotice';
+                    serviceNotice.style.marginTop = '15px';
+                    serviceNotice.style.padding = '10px';
+                    serviceNotice.style.backgroundColor = '#e8f5e9';
+                    serviceNotice.style.border = '1px solid #27ae60';
+                    serviceNotice.style.borderRadius = '8px';
+                    serviceNotice.style.fontSize = '12px';
+                    serviceNotice.style.color = '#2e7d32';
+                    summaryDiv.insertBefore(serviceNotice, document.getElementById('checkoutBtn'));
+                }
+                serviceNotice.innerHTML = `<strong>Nota:</strong> Tens ${parseFloat(servicesTotal).toLocaleString('pt-PT', { style: 'currency', currency: 'AOA' })} em serviços agendados que serão pagos directamente ao prestador após a realização.`;
+            } else if (serviceNotice) {
+                serviceNotice.remove();
+            }
+        }
+
+        function proceedToCheckout() {
+            if (cart.items.length === 0) {
+                alert('Adicione produtos ao carrinho');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        function clearCartConfirm() {
+            if (confirm('Tem a certeza que quer limpar o carrinho?')) {
+                cart.clearCart();
+                renderFullCart();
+            }
+        }
+
+        const originalUpdateCartUI = cart.updateCartUI;
+        cart.updateCartUI = function () {
+            originalUpdateCartUI.call(this);
+            renderFullCart();
+        };
+
+        // ============================================
+        // MONITORAMENTO EM TEMPO REAL (CART.HTML)
+        // ============================================
+
+        function setupCartPageRealtimeMonitoring() {
+            if (!window.sb || cart.items.length === 0) return;
+
+            const productIds = cart.items.map(item => item.id);
+
+            const subscription = window.sb
+                .channel('cart-page-products-changes')
+                .on(
+                    'postgres_changes',
+                    {
+                        event: 'UPDATE',
+                        schema: 'public',
+                        table: 'produtos',
+                        filter: `id=in.(${productIds.join(',')})`
+                    },
+                    (payload) => {
+                        handleCartPageProductUpdate(payload.new);
+                    }
+                )
+                .subscribe();
+
+            window.cartPageRealtimeSubscription = subscription;
+        }
+
+        function handleCartPageProductUpdate(updatedProduct) {
+            const cartItem = cart.items.find(item => item.id === updatedProduct.id);
+            if (!cartItem) return;
+
+            const newQtd = updatedProduct.qtd || 999;
+            const productName = cartItem.nome;
+
+            // Se produto ficar sem stock, remover do carrinho
+            if (newQtd === 0) {
+                cart.removeProduct(updatedProduct.id);
+                showCartPageAlert(
+                    productName,
+                    0,
+                    `${productName} foi removido do carrinho (sem stock)`,
+                    true
+                );
+                return;
+            }
+
+            // Se a quantidade excede disponibilidade, ajustar
+            if (cartItem.quantity > newQtd) {
+                cartItem.quantity = newQtd;
+                cart.saveToStorage();
+                showCartPageAlert(
+                    productName,
+                    newQtd,
+                    `Stock reduzido! ${productName} ajustado para ${newQtd} ${newQtd === 1 ? 'unidade' : 'unidades'}.`
+                );
+            }
+
+            cartItem.maxQtd = newQtd;
+            cart.saveToStorage();
+            renderFullCart();
+        }
+
+        function showCartPageAlert(productName, quantity, message, isOutOfStock = false) {
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.style.backgroundColor = isOutOfStock || quantity === 0 ? '#e74c3c' : '#f39c12';
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '2000';
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Iniciar monitoramento quando página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            setupCartPageRealtimeMonitoring();
+
+            // Verificar stock imediatamente
+            checkCartPageStockValidity();
+        });
+
+        async function checkCartPageStockValidity() {
+            if (!window.sb || cart.items.length === 0) return;
+
+            const productIds = cart.items.map(item => item.id);
+
+            try {
+                const { data, error } = await window.sb
+                    .from('produtos')
+                    .select('id, qtd, nome')
+                    .in('id', productIds);
+
+                if (error) throw error;
+
+                // Guardar IDs de produtos sem stock para remover depois
+                const productsToRemove = [];
+
+                data.forEach(produto => {
+                    const cartItem = cart.items.find(item => item.id === produto.id);
+                    if (cartItem) {
+                        // Se produto sem stock, marcar para remover
+                        if (produto.qtd === 0) {
+                            productsToRemove.push(produto.id);
+                            showCartPageAlert(
+                                produto.nome,
+                                0,
+                                `${produto.nome} foi removido do carrinho (sem stock)`,
+                                true
+                            );
+                            return;
+                        }
+
+                        // Se quantidade excede disponibilidade, ajustar
+                        if (cartItem.quantity > produto.qtd) {
+                            cartItem.quantity = produto.qtd;
+                            showCartPageAlert(
+                                produto.nome,
+                                produto.qtd,
+                                `Stock atualizado! ${produto.nome} ajustado para ${produto.qtd} ${produto.qtd === 1 ? 'unidade' : 'unidades'}`
+                            );
+                        }
+                        cartItem.maxQtd = produto.qtd;
+                    }
+                });
+
+                // Remover produtos sem stock
+                productsToRemove.forEach(productId => {
+                    cart.removeProduct(productId);
+                });
+
+                cart.saveToStorage();
+                renderFullCart();
+            } catch (error) {
+                console.error('Erro ao verificar stock:', error);
+            }
+        }
+
+        // Limpar subscription ao sair da página
+        window.addEventListener('beforeunload', function() {
+            if (window.cartPageRealtimeSubscription) {
+                window.sb.removeChannel(window.cartPageRealtimeSubscription);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

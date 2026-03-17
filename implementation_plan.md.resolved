@@ -1,0 +1,112 @@
+# Redesign do Fluxo de Checkout – RAPIDEX
+
+O marketplace RAPIDEX vende **produtos** (pagamento antecipado antes da entrega) e **serviços** (pagamento após a realização). O fluxo atual não comunica bem esta distinção ao cliente, gerando confusão. O objetivo é criar um fluxo claro, inteligente e que transmita confiança ao utilizador.
+
+---
+
+## Fluxo Proposto
+
+```
+[Carrinho] ──► [Checkout] ──► [Confirmação]
+                   │
+          ┌────────┴────────────┐
+          │  Resumo claro       │
+          │  ─ Produtos (paga já)│
+          │  ─ Serviços (paga depois)│
+          │                     │
+          │  1. Dados de entrega │
+          │  2. Agendamento      │
+          │     de serviços      │
+          │  3. Método pagamento  │
+          │     (só se há produtos)│
+          │                     │
+          │  Botão adaptado:    │
+          │  • "Confirmar Pedido" se só serviços
+          │  • "Pagar e Finalizar" se há produtos
+          └─────────────────────┘
+```
+
+---
+
+## Proposed Changes
+
+### checkout.html
+
+#### [MODIFY] [checkout.html](file:///c:/sites/www.minhacasa.com/checkout.html)
+
+**1. Progress Bar** — Barra de progresso no topo com 3 passos: "Carrinho → Checkout → Confirmação". O passo atual (Checkout) fica destacado.
+
+**2. Painel de Resumo do Carrinho (inline, no topo do main-card)** — Antes do formulário, mostrar os itens do carrinho separados em dois grupos visuais distintos:
+- 🛒 **Produtos** — com badge amarelo "Paga agora"
+- 🔧 **Serviços** — com badge verde "Paga após realização"
+
+**3. Banner informativo** — Se o carrinho for misto, mostrar uma nota explicativa:
+> "Os produtos serão entregues após confirmação do pagamento. Os serviços serão agendados e pagos após a sua realização."
+
+**4. Reordenação das secções** — Nova ordem lógica:
+1. Resumo do pedido (itens + totais separados)
+2. Informações de entrega (form existente)
+3. Agendamento de serviços (se existirem serviços)
+4. Método de pagamento (só visível se existirem produtos)
+
+**5. Secção de pagamento condicional** — Se o carrinho for APENAS de serviços, a secção de métodos de pagamento é completamente ocultada e substituída por um banner verde:
+> "✓ Os serviços serão agendados e o pagamento só é efectuado após a realização."
+
+**6. Sidebar do resumo** — Mostrar claramente:
+- Subtotal produtos: `Kz X`  
+- Subtotal serviços: `Kz Y (a pagar depois)`  
+- Frete: `Kz Z` / GRÁTIS  
+- Imposto (7%, só produtos)  
+- **A pagar agora: Kz ...** (destaque)  
+
+**7. Botão dinâmico:**
+- Só serviços → "Agendar e Confirmar"
+- Só produtos → "Pagar e Finalizar"
+- Misto → "Confirmar Pedido"
+
+**8. Validação inline** — Substituir os `alert()` por mensagens de erro inline abaixo de cada campo, com animação suave.
+
+---
+
+### payment-confirmation.html
+
+#### [MODIFY] [payment-confirmation.html](file:///c:/sites/www.minhacasa.com/payment-confirmation.html)
+
+**1. Progress Bar** — Mesmo componente de progresso, passo 3 activo.
+
+**2. Confirmação adaptada por tipo de pedido:**
+
+- **Se há produtos:** mostrar referência Multicaixa + instruções de pagamento (fluxo atual)
+- **Se há serviços:** mostrar secção "Os seus serviços agendados" com data/hora de cada um + badge "A pagar após realização"
+- **Se misto:** mostrar ambas as secções
+
+**3. Separação visual clara:**
+- Caixa azul/roxa: "💳 Pagamento de Produtos" com referência
+- Caixa verde: "🔧 Serviços Agendados" com lista dos serviços + datas
+
+**4. Valor a pagar agora** — Em destaque, apenas o valor dos produtos (sem serviços).
+
+---
+
+## Verification Plan
+
+### Testes Manuais no Browser
+
+**Cenário 1 – Carrinho só com produtos:**
+1. Adicionar um produto à loja e ir a checkout
+2. Verificar: métodos de pagamento visíveis, sidebar mostra valor a pagar, botão diz "Pagar e Finalizar"
+
+**Cenário 2 – Carrinho só com serviços:**
+1. Adicionar um serviço à loja e ir a checkout
+2. Verificar: métodos de pagamento **não visíveis**, banner verde "paga após realização", botão diz "Agendar e Confirmar", sidebar mostra valor da secção de serviços com nota "a pagar depois"
+
+**Cenário 3 – Carrinho misto:**
+1. Adicionar produto + serviço e ir a checkout
+2. Verificar: ambas as secções visíveis, resumo com separação clara, banner informativo, botão diz "Confirmar Pedido"
+
+**Cenário 4 – payment-confirmation.html:**
+1. Completar checkout com carrinho misto
+2. Verificar: duas secções distintas na confirmação (referência + serviços agendados)
+
+> [!NOTE]
+> Não existem testes automatizados no projeto. A verificação é feita manualmente com o browser.

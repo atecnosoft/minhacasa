@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAPIDEX - Tudo o que a sua casa precisa, num só lugar</title>
+    <link rel="icon" href="assets/icon.gif" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Mochiy+Pop+One&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+    <div class="container-main">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/logo2.gif" alt="RAPIDEX Logo" class="logo-img">
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Pesquisar..." class="search-input">
+                    <button class="search-btn"></button>
+                </div>
+                <div class="header-icons">
+                    <div class="location-section">
+                        <img src="assets/icons/location-dot-solid-full.svg" alt="Localização" class="location-icon">
+                        <span class="icon-text">Localize a nossa loja</span>
+                    </div>
+                    <div class="user-icons">
+                        <div class="cart-icon-wrapper">
+                            <a href="#" class="icon-link cart-icon" title="Carrinho de compras"
+                                onclick="openCartModal(); return false;">
+                                <img src="assets/icons/cart.svg" alt="Carrinho">
+                                <span class="cart-badge">0</span>
+                            </a>
+                            <!-- Modal Carrinho -->
+                            <div id="cartModal" class="cart-modal">
+                                <div class="cart-modal-content">
+                                    <div class="cart-modal-header">
+                                        <h2>Carrinho</h2>
+                                        <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+                                    </div>
+                                    <div class="cart-modal-body">
+                                        <div id="cartItems" class="cart-items">
+                                            <!-- Itens do carrinho serão adicionados aqui -->
+                                        </div>
+                                    </div>
+                                    <div class="cart-modal-footer">
+                                        <p id="cartCount" class="cart-count">0 produtos no carrinho</p>
+                                        <a href="cart.html" class="btn-view-cart">Ver Carrinho Completo</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="login.html" class="icon-link user-icon" title="Minha conta">
+                            <img src="assets/icons/user-solid-full.svg" alt="Utilizador">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Encontre tudo o que a sua casa precisa</h1>
+                    <p>Descubra produtos e serviços selecionados para transformar, organizar e dar vida à sua casa e
+                        veja como pequenas mudanças podem fazer uma grande diferença..</p>
+                    <button class="cta-button">Assinar agora</button>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/hero.png" alt="Minha Casa" class="hero-img">
+                </div>
+            </div>
+            <div class="hero-curve">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                    <path fill="#400c61" d="M0,0 L680,110 Q720,120 760,110 L1440,0 L0,0 Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <section class="features-bar">
+            <div class="feature-item">
+                <img src="assets/icons/cart.svg" alt="Facilidade" class="feature-icon">
+                <div class="feature-text">
+                    <h4>Facilidade</h4>
+                    <p>Lorem ipsum is simply</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <img src="assets/icons/payment.svg" alt="Pagamentos" class="feature-icon">
+                <div class="feature-text">
+                    <h4>Pagamentos seguros</h4>
+                    <p>Lorem ipsum is simply</p>
+                </div>
+            </div>
+            <div class="feature-item highlight">
+                <h1>COMODIDADE EM <br> PRIMEIRO LUGAR!</h1>
+            </div>
+            <div class="feature-item">
+                <img src="assets/icons/delivery.svg" alt="Entregas" class="feature-icon">
+                <div class="feature-text">
+                    <h4>Entregas rápidas</h4>
+                    <p>Lorem ipsum is simply</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <img src="assets/icons/question.svg" alt="Suporte" class="feature-icon">
+                <div class="feature-text">
+                    <h4>Suporte 24h</h4>
+                    <p>Lorem ipsum is simply</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+
+        </section>
+
+        <h2 class="section-title">Tudo o que o teu bebé precisa</h2>
+
+        <section class="products-grid"></section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo2.gif" alt="RAPIDEX" class="footer-logo-img">
+                    </div>
+                    <p class="footer-text">Lorem ipsum is simply dummy text of the printing and typesetting industry.
+                        Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown
+                        printer took a galley of type and scrambled it to make a type specimen book.</p>
+                    <div class="footer-social">
+                        <a href="#facebook" class="social-icon" title="Facebook">
+                            <img src="assets/icons/facebook.svg" alt="Facebook">
+                        </a>
+                        <a href="#instagram" class="social-icon" title="Instagram">
+                            <img src="assets/icons/instagram.svg" alt="Instagram">
+                        </a>
+                        <a href="#tiktok" class="social-icon" title="TikTok">
+                            <img src="assets/icons/tiktok.svg" alt="TikTok">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li>● Fraldas</li>
+                        <li>● Biberões</li>
+                        <li>● Leite infantil</li>
+                        <li>● Toalhitas húmidas</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>KUKULA</h4>
+                    <ul>
+                        <li>● K. Início</li>
+                        <li>● K. Crescer</li>
+                        <li>● K. Activo</li>
+                        <li>● K. Desfralde</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CONTACTOS</h4>
+                    <p>922743620<br>929450227</p>
+                    <p>info@rapidex.com<br>comercial@rapidex.com</p>
+                    <p>Rua 20, Bairro Cassenda<br>Luanda, Angola</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAPIDEX. Todos os direitos reservados.</p>
+                <p>Termos de Uso | Política de Privacidade | Entregas e Cancelamentos</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/produtos.js"></script>
+
+
+
+</body>
+
+</html>

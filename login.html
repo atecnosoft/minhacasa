@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - RAPIDEX</title>
+    <link rel="icon" href="assets/icon.gif" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-page">
+        <!-- Lado Esquerdo - Branding -->
+        <div class="auth-branding">
+            <a href="index.html" class="auth-logo">
+                <img src="assets/logo2.gif" alt="RAPIDEX">
+            </a>
+            <div class="auth-branding-content">
+                <h1>Bem-vindo à<br>sua casa digital</h1>
+                <p>Produtos e serviços para transformar a sua casa. Encontre tudo num só lugar.</p>
+            </div>
+            <div class="auth-branding-footer">
+                <p>Já tens conta? <a href="#" onclick="showTab('login')">Entra aqui</a></p>
+            </div>
+        </div>
+
+        <!-- Lado Direito - Formulários -->
+        <div class="auth-forms">
+            <div class="auth-container">
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login" onclick="showTab('login')">Entrar</button>
+                    <button class="auth-tab" data-tab="register" onclick="showTab('register')">Criar Conta</button>
+                </div>
+
+                <!-- Formulário de Login -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-header">
+                        <h2>Bem-vindo de volta!</h2>
+                        <p>Entra na tua conta para continuar</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="nome@exemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Palavra-passe</label>
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceste a palavra-passe?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Entrar</button>
+
+                    <div class="form-divider">
+                        <span>ou</span>
+                    </div>
+
+                    <button type="button" class="btn-anonymous" onclick="continueAsGuest()">
+                        Continuar como visitante
+                    </button>
+                </form>
+
+                <!-- Formulário de Registo -->
+                <form id="registerForm" class="auth-form">
+                    <div class="form-header">
+                        <h2>Criar uma conta</h2>
+                        <p>Junta-te à nossa comunidade</p>
+                    </div>
+
+                    <!-- Tipo de Conta -->
+                    <div class="account-type-selector">
+                        <label class="account-type active" data-type="cliente">
+                            <input type="radio" name="accountType" value="cliente" checked>
+                            <div class="type-card">
+                                <div class="type-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div class="type-info">
+                                    <strong>Cliente</strong>
+                                    <span>Quero comprar produtos e serviços</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="account-type" data-type="vendedor">
+                            <input type="radio" name="accountType" value="vendedor">
+                            <div class="type-card">
+                                <div class="type-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="type-info">
+                                    <strong>Vendedor</strong>
+                                    <span>Quero vender produtos ou serviços</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerName">Nome completo</label>
+                        <input type="text" id="registerName" placeholder="O teu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="nome@exemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPhone">Telefone</label>
+                        <input type="tel" id="registerPhone" placeholder="923 456 789">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Palavra-passe</label>
+                        <div class="password-input">
+                            <input type="password" id="registerPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                            <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                                <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-label terms">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span>Aceito os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a></span>
+                    </label>
+
+                    <button type="submit" class="btn-submit">Criar Conta</button>
+
+                    <div class="form-divider">
+                        <span>ou</span>
+                    </div>
+
+                    <button type="button" class="btn-anonymous" onclick="continueAsGuest()">
+                        Continuar como visitante
+                    </button>
+                </form>
+
+                <!-- Mensagens de feedback -->
+                <div id="authMessage" class="auth-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

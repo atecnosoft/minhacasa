@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes - RAPIDEX</title>
+    <link rel="icon" href="assets/icon.gif" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/produto.css">
+</head>
+
+<body>
+    <div class="container-main">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/logo2.gif" alt="RAPIDEX Logo" class="logo-img">
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Pesquisar..." class="search-input">
+                    <button class="search-btn"></button>
+                </div>
+                <div class="header-icons">
+                    <div class="location-section">
+                        <img src="assets/icons/location-dot-solid-full.svg" alt="Localização" class="location-icon">
+                        <span class="icon-text">Localize a nossa loja</span>
+                    </div>
+                    <div class="user-icons">
+                        <div class="cart-icon-wrapper">
+                            <a href="#" class="icon-link cart-icon" title="Carrinho de compras"
+                                onclick="openCartModal(); return false;">
+                                <img src="assets/icons/cart.svg" alt="Carrinho">
+                                <span class="cart-badge">0</span>
+                            </a>
+                            <div id="cartModal" class="cart-modal">
+                                <div class="cart-modal-content">
+                                    <div class="cart-modal-header">
+                                        <h2>Carrinho</h2>
+                                        <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+                                    </div>
+                                    <div class="cart-modal-body">
+                                        <div id="cartItems" class="cart-items"></div>
+                                    </div>
+                                    <div class="cart-modal-footer">
+                                        <p id="cartCount" class="cart-count">0 produtos no carrinho</p>
+                                        <a href="cart.html" class="btn-view-cart">Ver Carrinho Completo</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="login.html" class="icon-link user-icon" title="Minha conta">
+                            <img src="assets/icons/user-solid-full.svg" alt="Utilizador">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="product-page">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" id="breadcrumb">
+                <a href="index.html">Início</a>
+                <span class="separator">›</span>
+                <a href="#" id="breadcrumb-categoria">Categoria</a>
+                <span class="separator">›</span>
+                <span id="breadcrumb-produto">Produto</span>
+            </nav>
+
+            <div class="product-container">
+                <!-- Galeria de Imagens -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="assets/placeholder.svg" alt="Produto" class="main-image" id="mainImage">
+                    </div>
+                    <div class="thumbnail-gallery" id="thumbnailGallery">
+                        <!-- Thumbnails serão inseridas via JS -->
+                    </div>
+                </div>
+
+                <!-- Informações do Produto -->
+                <div class="product-info">
+                    <!-- Vendedor/Marca -->
+                    <div class="product-brand" id="productBrand">
+                        <img src="" alt="" class="brand-logo" id="brandLogo">
+                        <span class="brand-name" id="brandName">Marca</span>
+                    </div>
+
+                    <!-- Nome do Produto -->
+                    <h1 class="product-title" id="productTitle">Carregando...</h1>
+
+                    <!-- Avaliações -->
+                    <div class="product-rating" id="productRating">
+                        <div class="stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <span class="rating-count">0 Avaliações</span>
+                    </div>
+
+                    <!-- Descrição -->
+                    <div class="product-description">
+                        <h3>Descrição do Produto</h3>
+                        <p id="productDescription">Carregando descrição...</p>
+                    </div>
+
+                    <!-- Preço -->
+                    <div class="product-price" id="productPrice">
+                        <span class="currency">Kz</span>
+                        <span class="amount">0,00</span>
+                    </div>
+
+                    <!-- Cores -->
+                    <div class="product-colors" id="productColors" style="display: none;">
+                        <div class="option-header">
+                            <span class="option-label">Cor</span>
+                            <span class="option-selected" id="selectedColorName">-</span>
+                        </div>
+                        <div class="color-options" id="colorOptions">
+                            <!-- Cores serão inseridas via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tamanhos -->
+                    <div class="product-sizes" id="productSizes" style="display: none;">
+                        <div class="option-header">
+                            <span class="option-label">Tamanho</span>
+                            <div class="size-system-toggle">
+                                <button class="size-system active" data-system="eu">EU</button>
+                                <button class="size-system" data-system="us">US</button>
+                                <button class="size-system" data-system="cm">CM</button>
+                            </div>
+                        </div>
+                        <div class="size-options" id="sizeOptions">
+                            <!-- Tamanhos serão inseridos via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quantidade e Botões -->
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn minus" onclick="updateQuantity(-1)">−</button>
+                            <input type="number" class="qty-input" id="quantityInput" value="1" min="1">
+                            <button class="qty-btn plus" onclick="updateQuantity(1)">+</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-buy" id="btnBuy">Comprar Agora</button>
+                            <button class="btn-add-cart" id="btnAddCart">Adicionar ao Carrinho</button>
+                            <button class="btn-wishlist" id="btnWishlist" title="Adicionar aos favoritos">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Info adicional -->
+                    <div class="product-extra-info">
+                        <div class="info-item">
+                            <img src="assets/icons/delivery.svg" alt="Entrega">
+                            <span>Entrega grátis em compras acima de 50.000 Kz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secção de Avaliações -->
+            <section class="reviews-section" id="reviewsSection">
+                <h2>Avaliações dos Clientes</h2>
+                <div class="reviews-summary" id="reviewsSummary">
+                    <div class="average-rating">
+                        <span class="big-rating">0.0</span>
+                        <div class="stars">★★★★★</div>
+                        <span class="total-reviews">0 avaliações</span>
+                    </div>
+                </div>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Avaliações serão inseridas via JS -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo2.gif" alt="RAPIDEX" class="footer-logo-img">
+                    </div>
+                    <p class="footer-text">A sua loja online de confiança para produtos de bebé em Angola.</p>
+                    <div class="footer-social">
+                        <a href="#facebook" class="social-icon" title="Facebook">
+                            <img src="assets/icons/facebook.svg" alt="Facebook">
+                        </a>
+                        <a href="#instagram" class="social-icon" title="Instagram">
+                            <img src="assets/icons/instagram.svg" alt="Instagram">
+                        </a>
+                        <a href="#tiktok" class="social-icon" title="TikTok">
+                            <img src="assets/icons/tiktok.svg" alt="TikTok">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>CONTACTOS</h4>
+                    <p>922743620<br>929450227</p>
+                    <p>info@rapidex.com<br>comercial@rapidex.com</p>
+                    <p>Rua 20, Bairro Cassenda<br>Luanda, Angola</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAPIDEX. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/produto.js"></script>
+</body>
+
+</html>

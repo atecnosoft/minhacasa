@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de Pedido - RAPIDEX</title>
+    <link rel="icon" href="assets/icon.gif" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Mochiy+Pop+One&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <style>
+        .checkout-progress {
+            max-width: 950px;
+            margin: 0 auto 20px;
+            padding: 0 16px;
+        }
+
+        .confirmation-container {
+            max-width: 1000px;
+            margin: 0 auto 35px;
+            padding: 0 16px;
+        }
+
+        .confirmation-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 800px) {
+            .confirmation-grid {
+                grid-template-columns: 1.2fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .confirmation-left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .confirmation-right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+
+        .success-hero {
+            background: white;
+            border-radius: 8px;
+            padding: 18px 40px 36px;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+            text-align: center;
+            margin-bottom: 8px;
+            animation: fadeInDown 0.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            color: #ffffff;
+            margin: 0 auto 0px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .success-hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+        }
+
+        .success-hero p {
+            font-size: 11px;
+            color: #777;
+            margin: 0;
+        }
+
+
+        .confirmation-card {
+            background: white;
+            border-radius: 8px;
+            padding: 32px;
+            animation: fadeInUp 0.5s ease-out;
+            height: 100%;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confirmation-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .confirmation-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-header-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .card-header-icon.purple {
+            background: linear-gradient(135deg, #f0ebff, #e0d0ff);
+        }
+
+        .card-header-icon.green {
+            background: linear-gradient(135deg, #e8f8f1, #c8f0de);
+        }
+
+        .card-header-text h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+        }
+
+        .card-header-text p {
+            font-size: 12px;
+            color: #3b3a3a;
+            margin: 0;
+        }
+
+        .payment-detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .payment-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .payment-detail-label {
+            font-size: 13px;
+            color: #2b2a2a;
+            font-weight: 500;
+        }
+
+        .payment-detail-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            font-family: 'Kanit', monospace;
+            letter-spacing: 2px;
+        }
+
+        .payment-detail-value.amount {
+            letter-spacing: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .copy-button {
+            background-color: var(--cor-secundaria);
+            color: #333;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-left: 12px;
+        }
+
+        .copy-button:hover {
+            transform: scale(1.06);
+            box-shadow: 0 2px 8px rgba(254, 214, 7, 0.35);
+        }
+
+        .instructions-box {
+            background: #f8f5ff;
+            border-radius: 0 10px 10px 0;
+            padding: 18px 20px;
+            margin-top: 16px;
+        }
+
+        .instructions-box h3 {
+            color: var(--cor-primaria);
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .instructions-box ol {
+            margin: 0;
+            padding-left: 18px;
+            color: #666;
+        }
+
+        .instructions-box li {
+            margin-bottom: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff3cd;
+            color: #20201f;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .countdown {
+            font-size: 11px;
+            color: #e74c3c;
+            margin-top: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .service-confirmed-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px;
+            background: #f9fdfb;
+            border: 1px solid #b2e8ce;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .service-confirmed-info {
+            flex: 1;
+        }
+
+        .service-confirmed-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+
+        .service-confirmed-schedule {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .pay-after-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #197a4a;
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .service-confirmed-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #197a4a;
+            white-space: nowrap;
+        }
+
+        .only-services-success {
+            background: linear-gradient(135deg, #e8f8f1, #d4f0e4);
+            border: 2px solid #b2e8ce;
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .only-services-success .big-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .only-services-success h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #197a4a;
+            margin-bottom: 8px;
+        }
+
+        .only-services-success p {
+            font-size: 14px;
+            color: #3a7a5a;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 14px;
+            margin-top: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cor-primaria), #5a1f7a);
+            color: white;
+            box-shadow: 0 4px 14px rgba(64, 12, 97, 0.25);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(64, 12, 97, 0.35);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: var(--cor-primaria);
+            border: 2px solid var(--cor-primaria);
+        }
+
+        .btn-secondary:hover {
+            background: #ede8f5;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+        @media (max-width: 768px) {
+            .confirmation-container {
+                margin-bottom: 40px;
+            }
+
+            .success-hero {
+                padding: 36px 24px 28px;
+            }
+
+            .success-hero h1 {
+                font-size: 26px;
+            }
+
+            .confirmation-card {
+                padding: 24px;
+            }
+
+            .payment-detail-value {
+                font-size: 16px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .progress-connector {
+                width: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .progress-connector {
+                width: 32px;
+            }
+
+            .progress-step-label {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-main">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/logo2.gif" alt="RAPIDEX Logo" class="logo-img">
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Pesquisar..." class="search-input">
+                    <button class="search-btn"></button>
+                </div>
+                <div class="header-icons">
+                    <div class="location-section">
+                        <img src="assets/icons/location-dot-solid-full.svg" alt="Localização" class="location-icon">
+                        <span class="icon-text">Localize a nossa loja</span>
+                    </div>
+                    <div class="user-icons">
+                        <div class="cart-icon-wrapper">
+                            <a href="#" class="icon-link cart-icon" title="Carrinho de compras"
+                                onclick="openCartModal(); return false;">
+                                <img src="assets/icons/cart.svg" alt="Carrinho">
+                                <span class="cart-badge">0</span>
+                            </a>
+                            <div id="cartModal" class="cart-modal">
+                                <div class="cart-modal-content">
+                                    <div class="cart-modal-header">
+                                        <h2>Carrinho</h2>
+                                        <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+                                    </div>
+                                    <div class="cart-modal-body">
+                                        <div id="cartItems" class="cart-items"></div>
+                                    </div>
+                                    <div class="cart-modal-footer">
+                                        <p id="cartCount" class="cart-count">0 produtos no carrinho</p>
+                                        <a href="cart.html" class="btn-view-cart">Ver Carrinho Completo</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="login.html" class="icon-link user-icon" title="Minha conta">
+                            <img src="assets/icons/user-solid-full.svg" alt="Utilizador">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Confirmation Content -->
+        <div class="confirmation-container">
+
+            <div class="confirmation-grid">
+                <!-- Left Column -->
+                <div class="confirmation-left-column">
+                    <!-- Success Hero -->
+                    <div class="success-hero">
+                        <div class="success-icon">✓</div>
+                        <h1 id="heroTitle">Pedido Confirmado!</h1>
+                        <p id="heroSubtitle">O seu pedido foi registado com sucesso.</p>
+                    </div>
+
+                    <!-- CARD 2: Services Scheduled (only if has services) -->
+                    <div class="confirmation-card" id="servicesCard" style="display:none;">
+                        <div class="card-header">
+                            <div class="card-header-text">
+                                <h2>Serviços Agendados</h2>
+                                <p>Pagamento efectuado <strong>após a realização</strong> de cada serviço</p>
+                            </div>
+                        </div>
+
+                        <div id="servicesConfirmedList"></div>
+
+                        <div class="only-services-success" id="onlyServicesSuccess" style="display:none;">
+                            <div class="big-icon"><img src="assets/icons/calendario.svg" alt="Calendário"
+                                    style="width: 48px; height: 48px; margin-bottom: 8px;"></div>
+                            <h3>Pedido de Serviços Registado!</h3>
+                            <p>Os prestadores irão confirmar a disponibilidade para as datas solicitadas. Será
+                                contactado
+                                brevemente. <strong>Não efectue qualquer pagamento antecipado.</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirmation-right-column">
+                    <div class="confirmation-card" id="paymentCard" style="display:none;">
+                        <div class="card-header">
+                            <div class="card-header-text">
+                                <h2>Pagamento dos Produtos</h2>
+                            </div>
+                        </div>
+
+                        <div class="payment-method-name" id="paymentMethodName"
+                            style="display:inline-block; font-weight:300; font-size:18px; margin-bottom:10px; color: var(--cor-secundaria);">
+                            Pagamento por Referência Multicaixa
+                        </div>
+
+                        <div class="payment-detail-row">
+                            <span class="payment-detail-label">Entidade:</span>
+                            <div style="display:flex;align-items:center;">
+                                <span class="payment-detail-value" id="entityValue">244922</span>
+                                <button class="copy-button" onclick="copyToClipboard(this, 'entityValue')"
+                                    title="Copiar"
+                                    style="display: flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer;">
+                                    <img src="assets/icons/copy.svg" alt="Copiar" style="width: 20px; height: 20px;">
+                                </button>
+                            </div>
+                        </div>
+                        <div class="payment-detail-row">
+                            <span class="payment-detail-label">Referência:</span>
+                            <div style="display:flex;align-items:center;">
+                                <span class="payment-detail-value" id="referenceValue">------</span>
+                                <button class="copy-button" onclick="copyToClipboard(this, 'referenceValue')"
+                                    title="Copiar"
+                                    style="display: flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer;">
+                                    <img src="assets/icons/copy.svg" alt="Copiar" style="width: 20px; height: 20px;">
+                                </button>
+                            </div>
+                        </div>
+                        <div class="payment-detail-row">
+                            <span class="payment-detail-label">Valor a pagar:</span>
+                            <span class="payment-detail-value amount" id="amountValue">Kz 0,00</span>
+                        </div>
+
+                        <div class="instructions-box">
+                            <h3>Como efectuar o pagamento:</h3>
+                            <ol>
+                                <li>Dirija-se a uma caixa automática ou app bancária</li>
+                                <li>Seleccione <strong>"Pagamentos"</strong> ou <strong>"Transferências"</strong></li>
+                                <li>Insira a Entidade: <strong id="refEntityInstr">244922</strong></li>
+                                <li>Insira a Referência: <strong id="refForInstructions">------</strong></li>
+                                <li>Insira o valor: <strong id="valueForInstructions">Kz 0,00</strong></li>
+                                <li>Confirme e guarde o comprovativo</li>
+                            </ol>
+                        </div>
+
+                        <div style="text-align:center;">
+                            <div class="status-badge"
+                                style="display: inline-flex; align-items: center; justify-content: center; gap: 2px;">
+                                Pendente de Pagamento
+                            </div>
+                            <div class="countdown">Efectue o pagamento nas próximas 15 horas para
+                                garantir o
+                                seu pedido.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-primary" id="confirmBtn" onclick="confirmPayment()">
+                        Confirmar e Guardar Pedido
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='index.html'">
+                        Voltar à Loja
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo2.gif" alt="RAPIDEX" class="footer-logo-img">
+                    </div>
+                    <p class="footer-text">Lorem ipsum is simply dummy text of the printing and typesetting industry.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#facebook" class="social-icon" title="Facebook"><img src="assets/icons/facebook.svg"
+                                alt="Facebook"></a>
+                        <a href="#instagram" class="social-icon" title="Instagram"><img src="assets/icons/instagram.svg"
+                                alt="Instagram"></a>
+                        <a href="#tiktok" class="social-icon" title="TikTok"><img src="assets/icons/tiktok.svg"
+                                alt="TikTok"></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li>● Fraldas</li>
+                        <li>● Biberões</li>
+                        <li>● Leite infantil</li>
+                        <li>● Toalhitas húmidas</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>KUKULA</h4>
+                    <ul>
+                        <li>● K. Início</li>
+                        <li>● K. Crescer</li>
+                        <li>● K. Activo</li>
+                        <li>● K. Desfralde</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>CONTACTOS</h4>
+                    <p>922743620<br>929450227</p>
+                    <p>info@rapidex.com<br>comercial@rapidex.com</p>
+                    <p>Rua 20, Bairro Cassenda<br>Luanda, Angola</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAPIDEX. Todos os direitos reservados.</p>
+                <p>Termos de Uso | Política de Privacidade | Entregas e Cancelamentos</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // ============================================
+        // HELPERS
+        // ============================================
+        function getUrlParam(name) {
+            return new URL(window.location).searchParams.get(name);
+        }
+
+        function isService(item) {
+            return item.tipo === 'servico' || item.tipo === 'serviço'
+                || item.tipo_produto === 'servico' || item.tipo_produto === 'serviço';
+        }
+
+        function formatKz(value) {
+            return 'Kz ' + parseFloat(value).toLocaleString('pt-PT', {
+                minimumFractionDigits: 2, maximumFractionDigits: 2
+            });
+        }
+
+        function copyToClipboard(btn, elementId) {
+            const el = document.getElementById(elementId);
+            navigator.clipboard.writeText(el.textContent).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '<span style="color: #27ae60; font-weight: bold; font-size: 16px;">✓</span>';
+                setTimeout(() => btn.innerHTML = orig, 2000);
+            });
+        }
+
+        function initializePage() {
+            const mode = getUrlParam('mode');
+            const reference = getUrlParam('reference');
+            const amount = getUrlParam('amount');
+            const entity = '244922';
+
+            const orderData = JSON.parse(sessionStorage.getItem('currentOrder') || '{}');
+            const onlyServices = mode === 'services_only' || orderData.onlyServices === true;
+
+            const cartItems = window.cart?.items || [];
+            const products = cartItems.filter(i => !isService(i));
+            const services = cartItems.filter(i => isService(i));
+
+            const hasProducts = !onlyServices && (reference && amount) && products.length > 0;
+            const hasServices = services.length > 0 || onlyServices;
+
+            // ---- Hero text ----
+            if (!hasProducts && hasServices) {
+                document.getElementById('heroTitle').textContent = 'Serviços Agendados!';
+                document.getElementById('heroSubtitle').textContent = 'Os seus pedidos de serviço foram registados. Será contactado para confirmação.';
+                document.getElementById('confirmBtn').textContent = '✓ Confirmar Agendamentos';
+            } else if (hasProducts && !hasServices) {
+                document.getElementById('heroTitle').textContent = 'Pedido Registado!';
+                document.getElementById('heroSubtitle').textContent = 'Effectue o pagamento abaixo para confirmar a entrega dos seus produtos.';
+            } else if (hasProducts && hasServices) {
+                document.getElementById('heroTitle').textContent = 'Pedido Confirmado!';
+                document.getElementById('heroSubtitle').textContent = 'Produtos aguardam pagamento. Serviços ficam agendados e pagos após realização.';
+            }
+
+            // ---- Payment card ----
+            if (hasProducts && reference && amount) {
+                document.getElementById('paymentCard').style.display = 'block';
+                document.getElementById('referenceValue').textContent = reference;
+                document.getElementById('entityValue').textContent = entity;
+                document.getElementById('amountValue').textContent = amount;
+                document.getElementById('refForInstructions').textContent = reference;
+                document.getElementById('valueForInstructions').textContent = amount;
+                // Save to session
+                sessionStorage.setItem('paymentReference', reference);
+                sessionStorage.setItem('paymentAmount', amount);
+                sessionStorage.setItem('paymentEntity', entity);
+            }
+
+            // ---- Services card ----
+            if (hasServices) {
+                document.getElementById('servicesCard').style.display = 'block';
+
+                if (services.length > 0) {
+                    // build services list from parsed scheduling info in observations
+                    const obs = orderData.formData?.observations || '';
+
+                    document.getElementById('servicesConfirmedList').innerHTML = services.map(service => {
+                        // Try to extract date/time from observations
+                        const regex = new RegExp(`\\[AGENDAMENTO: ${service.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} - ([\\d-]+) às ([\\d:]+)\\]`);
+                        const match = obs.match(regex);
+                        const scheduleText = match
+                            ? `<img src="assets/icons/calendario.svg" style="width: 20px; height: 20px; margin-right: 2px; vertical-align: text-bottom;"> ${new Date(match[1]).toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} às ${match[2]}`
+                            : '<img src="assets/icons/calendario.svg" style="width: 20px; height: 20px; margin-right: 2px; vertical-align: text-bottom;"> Data a confirmar com o prestador';
+
+                        return `
+                            <div class="service-confirmed-item">
+                                <div class="service-confirmed-info">
+                                    <div class="service-confirmed-name">${service.nome}</div>
+                                    <div class="service-confirmed-schedule">${scheduleText}</div>
+                                    <span class="pay-after-badge">Paga após realização</span>
+                                </div>
+                                <div class="service-confirmed-price">${formatKz(parseFloat(service.preco))}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                if (onlyServices) {
+                    document.getElementById('onlyServicesSuccess').style.display = 'block';
+                }
+            }
+
+            // If no valid data and not services-only, redirect back
+            if (!hasProducts && !hasServices) {
+                alert('Erro ao processar o pedido. A redirecionar...');
+                window.location.href = 'checkout.html';
+            }
+        }
+
+        // ============================================
+        // CONFIRM & SAVE ORDER (Supabase)
+        // ============================================
+        async function confirmPayment() {
+            const btn = document.getElementById('confirmBtn');
+            btn.disabled = true;
+            btn.textContent = 'A registar pedido...';
+
+            try {
+                const orderData = JSON.parse(sessionStorage.getItem('currentOrder') || '{}');
+                const { reference, entity, formData } = orderData;
+
+                if (!formData) throw new Error('Dados do pedido não encontrados. Por favor, faça o checkout novamente.');
+
+                const cartItems = window.cart?.items || [];
+                if (cartItems.length === 0) throw new Error('Carrinho vazio.');
+
+                // Get current user
+                let clienteId = null;
+                try {
+                    const { data: { user } } = await window.sb.auth.getUser();
+                    clienteId = user?.id || null;
+                } catch (e) { /* visitor */ }
+
+                // Save address
+                const { error: moradaError } = await window.sb.from('cliente_endereco').insert([{
+                    cliente_id: clienteId,
+                    nome_completo: formData.fullname,
+                    email: formData.email,
+                    telefone: formData.phone,
+                    nif_bi: formData.document || null,
+                    morada: formData.address,
+                    cidade: formData.city,
+                    provincia: formData.province,
+                    observacoes: formData.observations || null
+                }]);
+                if (moradaError) throw moradaError;
+
+                // Enrich items without vendedor_id
+                const itemsSemVendedor = cartItems.filter(i => !i.vendedor_id);
+                if (itemsSemVendedor.length > 0) {
+                    const ids = itemsSemVendedor.map(i => i.id);
+                    const { data: prods, error: prodsError } = await window.sb
+                        .from('produtos').select('id, vendedor_id').in('id', ids);
+                    if (prodsError) throw prodsError;
+                    const vendedorMap = {};
+                    prods.forEach(p => { vendedorMap[p.id] = p.vendedor_id; });
+                    cartItems.forEach(item => {
+                        if (!item.vendedor_id) item.vendedor_id = vendedorMap[item.id] || null;
+                    });
+                }
+
+                const semVendedor = cartItems.filter(i => !i.vendedor_id);
+                if (semVendedor.length > 0) {
+                    throw new Error(`Produto(s) sem vendedor: ${semVendedor.map(i => i.nome).join(', ')}`);
+                }
+
+                // Group by vendedor
+                const itensPorVendedor = {};
+                cartItems.forEach(item => {
+                    if (!itensPorVendedor[item.vendedor_id]) itensPorVendedor[item.vendedor_id] = [];
+                    itensPorVendedor[item.vendedor_id].push(item);
+                });
+
+                for (const [vendedorId, itens] of Object.entries(itensPorVendedor)) {
+                    const subtotalProdutos = itens.reduce((sum, i) => {
+                        const isSrv = isService(i);
+                        return isSrv ? sum : sum + (parseFloat(i.preco) * (i.quantity || 1));
+                    }, 0);
+                    const subtotalServicos = itens.reduce((sum, i) => {
+                        const isSrv = isService(i);
+                        return isSrv ? sum + (parseFloat(i.preco) * (i.quantity || 1)) : sum;
+                    }, 0);
+                    const tax = subtotalProdutos * 0.07;
+                    const totalPagamentoImediato = subtotalProdutos + tax;
+                    const totalGeralPedido = totalPagamentoImediato + subtotalServicos;
+
+                    const { data: pedido, error: pedidoError } = await window.sb
+                        .from('pedidos')
+                        .insert([{
+                            cliente_id: clienteId,
+                            vendedor_id: vendedorId,
+                            status: 'pendente',
+                            total_valor: totalGeralPedido,
+                            subtotal: subtotalProdutos + subtotalServicos,
+                            taxa_entrega: 0,
+                            imposto: tax,
+                            observacoes: formData.observations || null
+                        }])
+                        .select().single();
+                    if (pedidoError) throw pedidoError;
+
+                    const itenPromises = itens.map(item =>
+                        window.sb.from('itens_pedido').insert([{
+                            pedido_id: pedido.id,
+                            produto_id: item.id,
+                            quantidade: item.quantity || 1,
+                            preco_unitario: parseFloat(item.preco),
+                            subtotal: parseFloat(item.preco) * (item.quantity || 1)
+                        }])
+                    );
+                    await Promise.all(itenPromises);
+
+                    if (totalPagamentoImediato > 0 && reference) {
+                        await window.sb.from('pagamentos').insert([{
+                            pedido_id: pedido.id,
+                            metodo_pagamento: formData.paymentMethod || 'multicaixa',
+                            status: 'pendente',
+                            valor: totalPagamentoImediato,
+                            referencia_pagamento: String(reference),
+                            entidade: entity || '244922'
+                        }]);
+                    }
+                }
+
+                // Clear cart & session
+                window.cart.clearCart();
+                sessionStorage.removeItem('currentOrder');
+
+                btn.textContent = 'Pedido(s) Guardado(s)!';
+                btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+
+                setTimeout(() => { window.location.href = 'index.html'; }, 2500);
+
+            } catch (error) {
+                console.error('Erro ao confirmar pedido:', error);
+                btn.disabled = false;
+                btn.textContent = 'Confirmar e Guardar Pedido';
+                btn.style.background = '';
+                alert('Erro ao registar pedido:\n' + (error.message || 'Por favor tente novamente.'));
+            }
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - RAPIDEX</title>
+    <link rel="icon" href="assets/icon.gif" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Mochiy+Pop+One&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <style>
+        /* ============================================
+           PROGRESS BAR
+           ============================================ */
+
+        .checkout-progress {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 16px;
+        }
+
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .progress-step-bubble {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #bbb;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-step.done .progress-step-bubble {
+            background: #27ae60;
+            border-color: #27ae60;
+            color: white;
+        }
+
+        .progress-step.active .progress-step-bubble {
+            background: var(--cor-primaria);
+            border-color: var(--cor-primaria);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(64, 12, 97, 0.15);
+        }
+
+        .progress-step-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #bbb;
+            white-space: nowrap;
+        }
+
+        .progress-step.done .progress-step-label,
+        .progress-step.done .progress-step-label {
+            color: #27ae60;
+        }
+
+        .progress-step.active .progress-step-label {
+            color: var(--cor-primaria);
+        }
+
+        .progress-connector {
+            height: 2px;
+            width: 80px;
+            background: #e0e0e0;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .progress-connector.done {
+            background: #27ae60;
+        }
+
+        /* ============================================
+           CHECKOUT CONTAINER
+           ============================================ */
+
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 16px;
+        }
+
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+        }
+
+        .checkout-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin: 0;
+        }
+
+        .checkout-header a {
+            color: var(--cor-primaria);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-header a:hover {
+            gap: 12px;
+        }
+
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 32px;
+        }
+
+        /* ============================================
+           MAIN CARD
+           ============================================ */
+
+        .main-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* ============================================
+           CART ITEMS PREVIEW (inside main card)
+           ============================================ */
+
+        .cart-preview-section {
+            padding-bottom: 32px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin: 0 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .step-badge {
+            width: 28px;
+            height: 28px;
+            background: var(--cor-primaria);
+            color: white;
+            border-radius: 50%;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-type-group {
+            margin-bottom: 20px;
+        }
+
+        .cart-type-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .cart-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-produto {
+            background: #fff8e6;
+            color: #b87900;
+            border: 1px solid #ffe0a0;
+        }
+
+        .badge-servico {
+            background: #e8f8f1;
+            color: #197a4a;
+            border: 1px solid #b2e8ce;
+        }
+
+        .cart-preview-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            background: #fafafa;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .cart-preview-item-img {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #eee;
+        }
+
+        .cart-preview-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-preview-item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-preview-item-qty {
+            font-size: 12px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .cart-preview-item-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           INFO BANNER (mixed cart)
+           ============================================ */
+
+        .mixed-info-banner {
+            display: none;
+            background: linear-gradient(135deg, #f0ebff 0%, #e8f8f1 100%);
+            border: 1px solid #d4c4f0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 32px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .mixed-info-banner.visible {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .mixed-info-banner .banner-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ============================================
+           SECTION DIVIDERS
+           ============================================ */
+
+        .checkout-section {
+            padding-bottom: 32px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 32px;
+        }
+
+        .checkout-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           FORM STYLES
+           ============================================ */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-grid.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--cor-primaria);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 8px 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(64, 12, 97, 0.08);
+        }
+
+        .form-group input.error,
+        .form-group textarea.error {
+            border-color: #e74c3c;
+            background: #fff8f8;
+        }
+
+        .field-error {
+            font-size: 12px;
+            color: #e74c3c;
+            margin-top: 4px;
+            display: none;
+            animation: fadeInUp 0.2s ease;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ============================================
+           SERVICE SCHEDULING
+           ============================================ */
+
+        .service-scheduling-section {
+            display: none;
+        }
+
+        .service-scheduling-section.visible {
+            display: block;
+        }
+
+        .service-schedule-item {
+            background: #f0fdf7;
+            border: 1px solid #b2e8ce;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .service-schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .service-schedule-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0a0a0a;
+            text-transform: uppercase;
+        }
+
+        .service-schedule-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #197a4a;
+            white-space: nowrap;
+        }
+
+        .service-pay-after-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #197a4a;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+
+        /* ============================================
+           PAYMENT METHODS
+           ============================================ */
+
+        .payment-only-services-notice {
+            display: none;
+            background: linear-gradient(135deg, #e8f8f1 0%, #d4f0e4 100%);
+            border: 2px solid #b2e8ce;
+            border-radius: 14px;
+            padding: 24px 28px;
+            text-align: center;
+        }
+
+        .payment-only-services-notice.visible {
+            display: block;
+        }
+
+        .payment-only-services-notice .notice-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .payment-only-services-notice h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #197a4a;
+            margin-bottom: 8px;
+        }
+
+        .payment-only-services-notice p {
+            font-size: 14px;
+            color: #3a7a5a;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .payment-methods-grid-section {
+            display: block;
+        }
+
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .payment-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border: 2px solid #efefef;
+            border-radius: 12px;
+            padding: 18px 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .payment-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .payment-card:hover {
+            border-color: #ccc;
+            transform: translateY(-1px);
+        }
+
+        .payment-card.selected {
+            border-color: var(--cor-primaria);
+        }
+
+        .payment-card.selected::after {
+            content: '✅';
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .payment-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .payment-card-logo {
+            height: 40px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-card-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .payment-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin-bottom: 3px;
+            line-height: 1.2;
+        }
+
+        .payment-card p {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .payment-error {
+            display: none;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .payment-error.visible {
+            display: block;
+        }
+
+        /* ============================================
+           ORDER SUMMARY SIDEBAR
+           ============================================ */
+
+        .order-summary {
+            background-color: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .order-summary h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .summary-group-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #aaa;
+            margin: 14px 0 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .summary-item strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .summary-item.service-item strong {
+            color: #197a4a;
+        }
+
+        .summary-pay-after {
+            font-size: 10px;
+            font-weight: 700;
+            background: #e8f8f1;
+            color: #197a4a;
+            padding: 2px 7px;
+            border-radius: 10px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background-color: #f0f0f0;
+            margin: 16px 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .summary-total.main {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            margin-bottom: 4px;
+        }
+
+        .summary-pay-after-line {
+            display: none;
+            font-size: 10px;
+            color: #197a4a;
+            font-weight: 600;
+            margin-bottom: 8px;
+            padding: 6px 12px;
+            background: #e8f8f1;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-pay-after-line.visible {
+            display: block;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: linear-gradient(135deg, var(--cor-primaria), #5a1f7a);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Kanit', sans-serif;
+            letter-spacing: 0.3px;
+            margin-top: 20px;
+        }
+
+        .btn-checkout:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn-checkout:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .security-note {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+
+        @media (max-width: 1024px) {
+            .payment-methods-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-header h1 {
+                font-size: 32px;
+            }
+
+            .checkout-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .main-card {
+                padding: 24px;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-connector {
+                width: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checkout-container {
+                margin-bottom: 40px;
+            }
+
+            .main-card {
+                padding: 18px;
+            }
+
+            .payment-methods-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .checkout-header h1 {
+                font-size: 26px;
+            }
+
+            .progress-step-label {
+                font-size: 10px;
+            }
+
+            .progress-connector {
+                width: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-main">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="assets/logo2.gif" alt="RAPIDEX Logo" class="logo-img">
+                    </a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Pesquisar..." class="search-input">
+                    <button class="search-btn"></button>
+                </div>
+                <div class="header-icons">
+                    <div class="location-section">
+                        <img src="assets/icons/location-dot-solid-full.svg" alt="Localização" class="location-icon">
+                        <span class="icon-text">Localize a nossa loja</span>
+                    </div>
+                    <div class="user-icons">
+                        <div class="cart-icon-wrapper">
+                            <a href="#" class="icon-link cart-icon" title="Carrinho de compras"
+                                onclick="openCartModal(); return false;">
+                                <img src="assets/icons/cart.svg" alt="Carrinho">
+                                <span class="cart-badge">0</span>
+                            </a>
+                            <!-- Modal Carrinho -->
+                            <div id="cartModal" class="cart-modal">
+                                <div class="cart-modal-content">
+                                    <div class="cart-modal-header">
+                                        <h2>Carrinho</h2>
+                                        <button class="cart-modal-close" onclick="closeCartModal()">&times;</button>
+                                    </div>
+                                    <div class="cart-modal-body">
+                                        <div id="cartItems" class="cart-items"></div>
+                                    </div>
+                                    <div class="cart-modal-footer">
+                                        <p id="cartCount" class="cart-count">0 produtos no carrinho</p>
+                                        <a href="cart.html" class="btn-view-cart">Ver Carrinho Completo</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="login.html" class="icon-link user-icon" title="Minha conta">
+                            <img src="assets/icons/user-solid-full.svg" alt="Utilizador">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- Checkout Content -->
+        <div class="checkout-container">
+            <div class="checkout-header">
+                <h1>Checkout</h1>
+                <a href="cart.html">← Voltar ao Carrinho</a>
+            </div>
+
+            <div class="checkout-content">
+                <!-- Main Card -->
+                <div class="main-card">
+
+                    <!-- SECÇÃO 1: Método de pagamento (condicional) -->
+                    <div class="checkout-section" id="paymentSection">
+                        <h2 class="section-title">
+                            <span class="step-badge" id="paymentStepBadge">1</span>
+                            Método de Pagamento
+                        </h2>
+
+                        <!-- Só serviços: ocultar métodos de pagamento -->
+                        <div class="payment-only-services-notice" id="onlyServicesNotice">
+                            <div class="notice-icon">✅</div>
+                            <h3>Sem pagamento antecipado</h3>
+                            <p>O seu pedido contém apenas serviços. O pagamento será efectuado <strong>diretamente ao
+                                    prestador</strong> após a realização de cada serviço.</p>
+                        </div>
+
+                        <!-- Há produtos: mostrar métodos de pagamento -->
+                        <div class="payment-methods-grid-section" id="paymentMethodsGrid">
+                            <div class="payment-methods-grid">
+                                <!-- Multicaixa Express -->
+                                <div class="payment-card" onclick="selectPaymentMethod(this, 'multicaixa')">
+                                    <div class="payment-card-content">
+                                        <div class="payment-card-logo">
+                                            <img src="assets/pagamentos/multicaixa.webp" alt="Multicaixa Express">
+                                        </div>
+                                        <h3>Multicaixa</h3>
+                                        <p>Pagamento por Referência</p>
+                                    </div>
+                                </div>
+                                <!-- Express -->
+                                <div class="payment-card" onclick="selectPaymentMethod(this, 'express')">
+                                    <div class="payment-card-content">
+                                        <div class="payment-card-logo">
+                                            <img src="assets/pagamentos/express.webp" alt="Express">
+                                        </div>
+                                        <h3>Express</h3>
+                                        <p>Pagamento Automático</p>
+                                    </div>
+                                </div>
+                                <!-- Unitel Money -->
+                                <div class="payment-card" onclick="selectPaymentMethod(this, 'unitel')">
+                                    <div class="payment-card-content">
+                                        <div class="payment-card-logo">
+                                            <img src="assets/pagamentos/unitelMoney.webp" alt="Unitel Money">
+                                        </div>
+                                        <h3>Unitel Money</h3>
+                                        <p>Carteira digital</p>
+                                    </div>
+                                </div>
+                                <!-- PayPay -->
+                                <div class="payment-card" onclick="selectPaymentMethod(this, 'paypay')">
+                                    <div class="payment-card-content">
+                                        <div class="payment-card-logo">
+                                            <img src="assets/pagamentos/paypay.webp" alt="PayPay">
+                                        </div>
+                                        <h3>PayPay</h3>
+                                        <p>Pagamento online</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="payment-error" id="paymentError">Por favor, seleccione um método de
+                                pagamento.</span>
+                        </div>
+                    </div>
+
+                    <!-- SECÇÃO 2: Dados de entrega -->
+                    <div class="checkout-section">
+                        <h2 class="section-title">
+                            <span class="step-badge">2</span>
+                            Informações de Entrega
+                        </h2>
+                        <form id="customerForm" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullname">Nome Completo *</label>
+                                    <input type="text" id="fullname" name="fullname" required placeholder="João Silva">
+                                    <span class="field-error" id="err-fullname">Por favor, insira o seu nome
+                                        completo.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required placeholder="joao@example.com">
+                                    <span class="field-error" id="err-email">Por favor, insira um email válido.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="phone">Telefone *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+244 923 456 789">
+                                    <span class="field-error" id="err-phone">Por favor, insira o seu número de
+                                        telefone.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="document">NIF/BI</label>
+                                    <input type="text" id="document" name="document" placeholder="123456789">
+                                </div>
+                            </div>
+
+                            <div class="form-grid full">
+                                <div class="form-group">
+                                    <label for="address">Morada *</label>
+                                    <input type="text" id="address" name="address" required
+                                        placeholder="Rua 20, Bairro Cassenda">
+                                    <span class="field-error" id="err-address">Por favor, insira a sua morada.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="city">Cidade *</label>
+                                    <input type="text" id="city" name="city" required placeholder="Luanda">
+                                    <span class="field-error" id="err-city">Por favor, insira a cidade.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="province">Província *</label>
+                                    <input type="text" id="province" name="province" required placeholder="Luanda">
+                                    <span class="field-error" id="err-province">Por favor, insira a província.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid full" style="margin-top: 4px;">
+                                <div class="form-group">
+                                    <label for="observations">Observações (Opcional)</label>
+                                    <textarea id="observations" name="observations"
+                                        placeholder="Adicione qualquer informação especial para a entrega ou serviço..."></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- SECÇÃO 3: Agendamento de Serviços (condicional) -->
+                    <div class="checkout-section service-scheduling-section" id="serviceSchedulingSection">
+                        <h2 class="section-title">
+                            <span class="step-badge">3</span>
+                            Agendamento de Serviços
+                        </h2>
+                        <p style="font-size: 13px; color: #666; margin-bottom: 20px; line-height: 1.6;">
+                            Indique a data e hora preferida para cada serviço. O prestador irá confirmar a
+                            disponibilidade. <strong style="color:#197a4a;">O pagamento só é efectuado após a
+                                realização.</strong>
+                        </p>
+                        <div id="serviceListContainer"></div>
+                    </div>
+
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="order-summary">
+                    <h3>Resumo do Pedido</h3>
+
+                    <!-- Produtos -->
+                    <div id="summaryProductsSection" style="display:none;">
+                        <div class="summary-group-label">Produtos</div>
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <strong id="subtotal">Kz 0,00</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Entrega:</span>
+                            <strong id="shipping">Kz 0,00</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Imposto (7%):</span>
+                            <strong id="tax">Kz 0,00</strong>
+                        </div>
+                    </div>
+
+                    <!-- Serviços -->
+                    <div id="summaryServicesSection" style="display:none;">
+                        <div class="summary-group-label">Serviços</div>
+                        <div class="summary-item service-item">
+                            <span>Total serviços:</span>
+                            <strong id="servicesTotal">Kz 0,00</strong>
+
+                        </div>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total main">
+                        <span>A pagar agora:</span>
+                        <span id="total">Kz 0,00</span>
+                    </div>
+
+                    <div class="summary-pay-after-line" id="summaryPayAfterLine">
+                        + <span id="servicesPayAfterTotal">Kz 0,00</span> a pagar após realização dos serviços
+                    </div>
+
+                    <button class="btn-checkout" id="checkoutBtn" disabled onclick="processCheckout()">
+                        Confirmar Pedido
+                    </button>
+
+                    <div class="security-note">
+                        Os seus dados são processados de forma segura
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo2.gif" alt="RAPIDEX" class="footer-logo-img">
+                    </div>
+                    <p class="footer-text">Lorem ipsum is simply dummy text of the printing and typesetting industry.
+                        Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown
+                        printer took a galley of type and scrambled it to make a type specimen book.</p>
+                    <div class="footer-social">
+                        <a href="#facebook" class="social-icon" title="Facebook">
+                            <img src="assets/icons/facebook.svg" alt="Facebook">
+                        </a>
+                        <a href="#instagram" class="social-icon" title="Instagram">
+                            <img src="assets/icons/instagram.svg" alt="Instagram">
+                        </a>
+                        <a href="#tiktok" class="social-icon" title="TikTok">
+                            <img src="assets/icons/tiktok.svg" alt="TikTok">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CATEGORIAS</h4>
+                    <ul>
+                        <li>● Fraldas</li>
+                        <li>● Biberões</li>
+                        <li>● Leite infantil</li>
+                        <li>● Toalhitas húmidas</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>KUKULA</h4>
+                    <ul>
+                        <li>● K. Início</li>
+                        <li>● K. Crescer</li>
+                        <li>● K. Activo</li>
+                        <li>● K. Desfralde</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CONTACTOS</h4>
+                    <p>922743620<br>929450227</p>
+                    <p>info@rapidex.com<br>comercial@rapidex.com</p>
+                    <p>Rua 20, Bairro Cassenda<br>Luanda, Angola</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAPIDEX. Todos os direitos reservados.</p>
+                <p>Termos de Uso | Política de Privacidade | Entregas e Cancelamentos</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // ============================================
+        // STATE
+        // ============================================
+        let selectedPaymentMethod = null;
+        let cartHasProducts = false;
+        let cartHasServices = false;
+
+        // ============================================
+        // HELPERS
+        // ============================================
+        function isService(item) {
+            return item.tipo === 'servico' || item.tipo === 'serviço'
+                || item.tipo_produto === 'servico' || item.tipo_produto === 'serviço';
+        }
+
+        function formatKz(value) {
+            return 'Kz ' + value.toLocaleString('pt-PT', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // ============================================
+        // PAYMENT METHOD SELECTION
+        // ============================================
+        function selectPaymentMethod(element, method) {
+            document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPaymentMethod = method;
+
+            // Hide payment error if visible
+            document.getElementById('paymentError').classList.remove('visible');
+
+            // Enable button
+            document.getElementById('checkoutBtn').disabled = false;
+        }
+
+        // ============================================
+        // INLINE VALIDATION
+        // ============================================
+        function showFieldError(fieldId, errorId, show) {
+            const field = document.getElementById(fieldId);
+            const err = document.getElementById(errorId);
+            if (!field || !err) return;
+            if (show) {
+                field.classList.add('error');
+                err.classList.add('visible');
+            } else {
+                field.classList.remove('error');
+                err.classList.remove('visible');
+            }
+        }
+
+        function validateForm() {
+            let valid = true;
+
+            const fields = [
+                { id: 'fullname', err: 'err-fullname' },
+                { id: 'email', err: 'err-email' },
+                { id: 'phone', err: 'err-phone' },
+                { id: 'address', err: 'err-address' },
+                { id: 'city', err: 'err-city' },
+                { id: 'province', err: 'err-province' },
+            ];
+
+            fields.forEach(f => {
+                const el = document.getElementById(f.id);
+                if (el && el.required) {
+                    const empty = !el.value.trim();
+                    const emailInvalid = f.id === 'email' && el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+                    showFieldError(f.id, f.err, empty || emailInvalid);
+                    if (empty || emailInvalid) valid = false;
+                }
+            });
+
+            return valid;
+        }
+
+        // Attach live validation on blur
+        ['fullname', 'email', 'phone', 'address', 'city', 'province'].forEach(id => {
+            document.addEventListener('DOMContentLoaded', () => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('blur', () => {
+                        const empty = !el.value.trim();
+                        const emailInvalid = id === 'email' && el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+                        showFieldError(id, 'err-' + id, empty || emailInvalid);
+                    });
+                    el.addEventListener('input', () => {
+                        if (el.value.trim()) showFieldError(id, 'err-' + id, false);
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // PROCESS CHECKOUT
+        // ============================================
+        function processCheckout() {
+            // 1. Validate form
+            const formValid = validateForm();
+            if (!formValid) {
+                // scroll to first error
+                const firstError = document.querySelector('.field-error.visible');
+                if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // 2. Validate payment method (only if there are products)
+            if (cartHasProducts && !selectedPaymentMethod) {
+                document.getElementById('paymentError').classList.add('visible');
+                document.getElementById('paymentError').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // 3. Validate service scheduling
+            const services = window.cart?.items.filter(isService) || [];
+            if (services.length > 0) {
+                let agendamentoCompleto = '';
+                for (const service of services) {
+                    const dateInput = document.querySelector(`input[name="date_${service.id}"]`);
+                    const timeInput = document.querySelector(`input[name="time_${service.id}"]`);
+
+                    if (!dateInput || !dateInput.value || !timeInput || !timeInput.value) {
+                        const serviceEl = document.getElementById(`service-schedule-${service.id}`);
+                        if (serviceEl) {
+                            serviceEl.style.border = '2px solid #e74c3c';
+                            serviceEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        // Show inline error
+                        const errEl = document.getElementById(`err-schedule-${service.id}`);
+                        if (errEl) { errEl.style.display = 'block'; }
+                        return;
+                    }
+                    agendamentoCompleto += `\n[AGENDAMENTO: ${service.nome} - ${dateInput.value} às ${timeInput.value}]`;
+                }
+                // append to observations
+                const obs = document.getElementById('observations');
+                if (obs) obs.value = (obs.value || '') + agendamentoCompleto;
+            }
+
+            // 4. Get form data
+            const formData = {
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                document: document.getElementById('document').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                province: document.getElementById('province').value,
+                observations: document.getElementById('observations').value,
+                paymentMethod: selectedPaymentMethod || 'servico_apenas',
+                totalAmount: document.getElementById('total').textContent
+            };
+
+            // 5. Process
+            if (cartHasProducts && selectedPaymentMethod === 'multicaixa') {
+                processPagamentoReferencia(formData);
+            } else if (!cartHasProducts && cartHasServices) {
+                // Only services: redirect to confirmation directly
+                sessionStorage.setItem('currentOrder', JSON.stringify({
+                    reference: null,
+                    entity: null,
+                    amount: formData.totalAmount,
+                    totalValue: 0,
+                    formData: formData,
+                    onlyServices: true,
+                    timestamp: new Date().getTime()
+                }));
+                window.location.href = 'payment-confirmation.html?mode=services_only';
+            } else {
+                // Mixed or other payment methods
+                if (cartHasProducts) {
+                    if (selectedPaymentMethod === 'multicaixa') {
+                        processPagamentoReferencia(formData);
+                    } else {
+                        alert('Este método de pagamento será implementado em breve.');
+                    }
+                }
+            }
+        }
+
+        function processPagamentoReferencia(formData) {
+            const reference = Math.floor(Math.random() * 900000) + 100000;
+            const entity = '244922';
+            const totalElement = document.getElementById('total').textContent;
+            const totalAmount = totalElement.replace(/[^\d,]/g, '').replace('.', '').replace(',', '.');
+            const formattedTotal = `Kz ${parseFloat(totalAmount).toLocaleString('pt-PT', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}`;
+
+            sessionStorage.setItem('currentOrder', JSON.stringify({
+                reference, entity,
+                amount: formattedTotal,
+                totalValue: totalAmount,
+                formData,
+                onlyServices: false,
+                timestamp: new Date().getTime()
+            }));
+
+            window.location.href = `payment-confirmation.html?reference=${reference}&amount=${encodeURIComponent(formattedTotal)}&entity=${entity}`;
+        }
+
+        // ============================================
+        // LOAD ORDER SUMMARY
+        // ============================================
+        async function loadOrderSummary() {
+            if (!window.cart || window.cart.items.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            // Enrich items without tipo
+            const itemsSemTipo = window.cart.items.filter(i => !i.tipo);
+            if (itemsSemTipo.length > 0) {
+                const ids = itemsSemTipo.map(i => i.id);
+                const { data: prods, error: prodsError } = await window.sb
+                    .from('produtos')
+                    .select('id, tipo, tipo_produto')
+                    .in('id', ids);
+
+                if (!prodsError && prods) {
+                    const tipoMap = {};
+                    prods.forEach(p => { tipoMap[p.id] = p.tipo || p.tipo_produto || 'produto'; });
+                    window.cart.items.forEach(item => {
+                        if (!item.tipo) item.tipo = tipoMap[item.id] || 'produto';
+                    });
+                }
+            }
+
+            const products = window.cart.items.filter(i => !isService(i));
+            const services = window.cart.items.filter(i => isService(i));
+
+            cartHasProducts = products.length > 0;
+            cartHasServices = services.length > 0;
+
+            // ---- Payment section logic ----
+            if (!cartHasProducts && cartHasServices) {
+                // Only services: show notice, hide payment grid, enable button
+                document.getElementById('onlyServicesNotice').classList.add('visible');
+                document.getElementById('paymentMethodsGrid').style.display = 'none';
+                document.getElementById('checkoutBtn').disabled = false;
+                document.getElementById('paymentStepBadge').style.background = '#197a4a';
+            } else {
+                document.getElementById('onlyServicesNotice').classList.remove('visible');
+                document.getElementById('paymentMethodsGrid').style.display = 'block';
+            }
+
+            // ---- Service scheduling section ----
+            const schedulingSection = document.getElementById('serviceSchedulingSection');
+            const serviceListContainer = document.getElementById('serviceListContainer');
+            if (cartHasServices) {
+                schedulingSection.classList.add('visible');
+                serviceListContainer.innerHTML = services.map(service => `
+                    <div class="service-schedule-item" id="service-schedule-${service.id}">
+                        <div class="service-schedule-header">
+                            <div>
+                                <div class="service-schedule-name">${service.nome}</div>
+                
+                            </div>
+                            <div class="service-schedule-price">${formatKz(parseFloat(service.preco))}</div>
+                        </div>
+                        <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 0;">
+                            <div class="form-group">
+                                <label style="font-size: 13px;margin-left:4px;">Data *</label>
+                                <input type="date" name="date_${service.id}" required min="${new Date().toISOString().split('T')[0]}">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size: 13px;margin-left:4px;">Hora *</label>
+                                <input type="time" name="time_${service.id}" required>
+                            </div>
+                        </div>
+                        <span id="err-schedule-${service.id}" style="display:none; font-size:12px; color:#e74c3c; margin-top:8px; font-weight:600;">
+                            Por favor, seleccione data e hora para este serviço.
+                        </span>
+                    </div>
+                `).join('');
+            }
+
+            // ---- Sidebar totals ----
+            const subtotal = window.cart.getProductsTotalPrice();
+            const servicesTotal = window.cart.getServicesTotalPrice();
+            const hasPhysicalProducts = cartHasProducts;
+            const shipping = (hasPhysicalProducts && subtotal < 5000) ? 500 : 0;
+            const tax = subtotal * 0.07;
+            const totalNow = subtotal + shipping + tax; // only products
+
+            if (cartHasProducts) {
+                document.getElementById('summaryProductsSection').style.display = 'block';
+                document.getElementById('subtotal').textContent = formatKz(subtotal);
+                document.getElementById('shipping').textContent = shipping === 0 ? 'GRÁTIS' : formatKz(shipping);
+                document.getElementById('tax').textContent = formatKz(tax);
+            }
+
+            if (cartHasServices) {
+                document.getElementById('summaryServicesSection').style.display = 'block';
+                document.getElementById('servicesTotal').textContent = formatKz(servicesTotal);
+                document.getElementById('servicesPayAfterTotal').textContent = formatKz(servicesTotal);
+                document.getElementById('summaryPayAfterLine').classList.add('visible');
+            }
+
+            document.getElementById('total').textContent = cartHasProducts ? formatKz(totalNow) : 'Kz 0,00';
+
+            // ---- Dynamic button text ----
+            const btn = document.getElementById('checkoutBtn');
+            if (!cartHasProducts && cartHasServices) {
+                btn.textContent = 'Agendar e Confirmar';
+            } else if (cartHasProducts && !cartHasServices) {
+                btn.textContent = 'Pagar e Finalizar';
+            } else {
+                btn.textContent = 'Confirmar Pedido';
+            }
+
+            // ---- Update payment step number ----
+            // Step 3 only if there are services (scheduling is step 3), payment becomes step 4
+            // If no services, scheduling is hidden, payment is step 3
+            if (!cartHasServices) {
+                paymentStepBadge.textContent = '3';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadOrderSummary();
+        });
+    </script>
+</body>
+
+</html>
