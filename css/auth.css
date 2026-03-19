@@ -434,12 +434,57 @@
 }
 
 /* ============================================
-   RESPONSIVO
+   RESPONSIVO - DESIGN RESPONSIVO PROFISSIONAL
    ============================================ */
 
-@media (max-width: 900px) {
+/* TABLET (768px to 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .auth-page {
+        grid-template-columns: 1fr 1.2fr;
+    }
+
+    .auth-branding {
+        padding: 30px;
+    }
+
+    .auth-branding-content h1 {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
+
+    .auth-branding-content p {
+        font-size: 16px;
+    }
+
+    .auth-forms {
+        padding: 30px;
+    }
+
+    .auth-container {
+        max-width: 100%;
+    }
+
+    .form-header h2 {
+        font-size: 24px;
+    }
+
+    .form-group input {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .btn-submit,
+    .btn-anonymous {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* MOBILE (320px to 767px) */
+@media (max-width: 767px) {
     .auth-page {
         grid-template-columns: 1fr;
+        min-height: auto;
     }
 
     .auth-branding {
@@ -447,31 +492,191 @@
     }
 
     .auth-forms {
+        background: #f8f9fa;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
         padding: 20px;
+        min-height: 100vh;
     }
 
     .auth-container {
+        width: 100%;
         max-width: 100%;
+        margin-top: 20px;
     }
-}
 
-@media (max-width: 480px) {
+    .auth-tabs {
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    .auth-tab {
+        padding: 10px 16px;
+        font-size: 14px;
+        border-radius: 6px;
+        width: 100%;
+    }
+
     .auth-form {
-        padding: 25px 20px;
+        padding: 24px 16px;
+        border-radius: 12px;
+    }
+
+    .form-header {
+        margin-bottom: 20px;
     }
 
     .form-header h2 {
-        font-size: 22px;
+        font-size: 20px;
+        margin-bottom: 6px;
     }
 
-    .account-type-selector {
-        grid-template-columns: 1fr;
+    .form-header p {
+        font-size: 13px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .form-group input {
+        padding: 12px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    .password-input input {
+        padding-right: 44px;
+    }
+
+    .toggle-password {
+        right: 10px;
     }
 
     .form-options {
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
         align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .checkbox-label {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .forgot-password {
+        font-size: 12px;
+    }
+
+    .btn-submit,
+    .btn-anonymous {
+        width: 100%;
+        padding: 12px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+
+    .account-type-selector {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .type-card {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .type-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 8px;
+        font-size: 20px;
+    }
+
+    .type-info strong {
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+
+    .type-info span {
+        font-size: 11px;
+    }
+
+    .checkbox-label.terms {
+        margin-bottom: 20px;
+        font-size: 12px;
+    }
+
+    .form-divider {
+        margin: 20px 0;
+    }
+
+    .form-divider span {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .auth-message {
+        padding: 12px 14px;
+        margin-top: 16px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+}
+
+/* SMALL MOBILE (320px to 480px) */
+@media (max-width: 480px) {
+    .auth-forms {
+        padding: 16px;
+        min-height: auto;
+    }
+
+    .auth-container {
+        margin-top: 10px;
+    }
+
+    .auth-tabs {
+        margin-bottom: 16px;
+    }
+
+    .auth-form {
+        padding: 20px 14px;
+    }
+
+    .form-header h2 {
+        font-size: 18px;
+    }
+
+    .form-group input {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    .btn-submit,
+    .btn-anonymous {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .type-card {
+        padding: 12px;
+    }
+
+    .type-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 6px;
+        font-size: 18px;
     }
 }
 

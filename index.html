@@ -16,9 +16,33 @@
 </head>
 
 <body>
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    
     <div class="container-main">
+        <!-- MOBILE NAVIGATION OVERLAY -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-content">
+                <div class="mobile-nav-header">
+                    <h3>Menu</h3>
+                    <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
+                </div>
+                <ul class="mobile-nav-list">
+                    <li><a href="#categorias">Categorias</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#contacto">Contacte-nos</a></li>
+                </ul>
+            </div>
+        </div>
+
         <header class="header">
             <div class="header-content">
+                <button class="hamburger-menu" id="hamburgerMenu" onclick="toggleMobileNav()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
                 <div class="logo">
                     <a href="index.html">
                         <img src="assets/logo2.gif" alt="RAPIDEX Logo" class="logo-img">
@@ -26,7 +50,7 @@
                 </div>
                 <div class="search-bar">
                     <input type="text" placeholder="Pesquisar..." class="search-input">
-                    <button class="search-btn"></button>
+                    <img src="assets/search.svg" alt="Pesquisar" class="search-icon" width="28px">
                 </div>
                 <div class="header-icons">
                     <div class="location-section">
@@ -76,7 +100,7 @@
                     <button class="cta-button">Assinar agora</button>
                 </div>
                 <div class="hero-image">
-                    <img src="assets/hero.png" alt="Minha Casa" class="hero-img">
+                    <img src="assets/hero_right.png" alt="Minha Casa" class="hero-img">
                 </div>
             </div>
             <div class="hero-curve">
@@ -91,14 +115,14 @@
                 <img src="assets/icons/cart.svg" alt="Facilidade" class="feature-icon">
                 <div class="feature-text">
                     <h4>Facilidade</h4>
-                    <p>Lorem ipsum is simply</p>
+                    <p>Aceda a milhares de produtos<br>com apenas alguns cliques</p>
                 </div>
             </div>
             <div class="feature-item">
                 <img src="assets/icons/payment.svg" alt="Pagamentos" class="feature-icon">
                 <div class="feature-text">
                     <h4>Pagamentos seguros</h4>
-                    <p>Lorem ipsum is simply</p>
+                    <p>Transações protegidas<br>e encriptação</p>
                 </div>
             </div>
             <div class="feature-item highlight">
@@ -108,20 +132,37 @@
                 <img src="assets/icons/delivery.svg" alt="Entregas" class="feature-icon">
                 <div class="feature-text">
                     <h4>Entregas rápidas</h4>
-                    <p>Lorem ipsum is simply</p>
+                    <p>Receba as suas encomendas<br>em tempo recorde</p>
                 </div>
             </div>
             <div class="feature-item">
                 <img src="assets/icons/question.svg" alt="Suporte" class="feature-icon">
                 <div class="feature-text">
                     <h4>Suporte 24h</h4>
-                    <p>Lorem ipsum is simply</p>
+                    <p>Equipa disponível sempre que<br>precisa de ajuda profissional</p>
                 </div>
             </div>
         </section>
 
-        <section class="categories">
-
+        <section class="categories-section">
+            <h2 class="section-title">Categorias</h2>
+            <div class="categories-container">
+                <button class="categories-nav categories-nav-prev" id="categoriesPrev" aria-label="Categorias anteriores">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="categories-scroll" id="categoriesScroll">
+                    <div class="categories" id="categoriesGrid">
+                       
+                    </div>
+                </div>
+                <button class="categories-nav categories-nav-next" id="categoriesNext" aria-label="Próximas categorias">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
         </section>
 
         <h2 class="section-title">Tudo o que o teu bebé precisa</h2>
@@ -189,8 +230,55 @@
     <script src="js/config.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/produtos.js"></script>
+    <script src="js/categorias.js"></script>
 
+    <script>
+        // Mobile Navigation Toggle
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            const hamburger = document.getElementById('hamburgerMenu');
+            mobileNav.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
 
+        function closeMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            const hamburger = document.getElementById('hamburgerMenu');
+            mobileNav.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        // Close mobile nav when clicking on overlay
+        document.getElementById('mobileNav').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMobileNav();
+            }
+        });
+
+        // Close mobile nav when clicking on links
+        document.querySelectorAll('.mobile-nav-list a').forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+
+        // Close mobile nav when window is resized to desktop size
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 767) {
+                closeMobileNav();
+            }
+        });
+
+        // Close cart modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartModal = document.getElementById('cartModal');
+            const cartIcon = document.querySelector('.cart-icon');
+            
+            if (cartModal && cartModal.classList.contains('active')) {
+                if (!cartModal.parentElement.contains(event.target) && !cartIcon.contains(event.target)) {
+                    closeCartModal();
+                }
+            }
+        });
+    </script>
 
 </body>
 

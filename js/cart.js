@@ -249,7 +249,9 @@ function openCartModal() {
     const overlay = document.getElementById('cartOverlay');
 
     modal.classList.add('active');
-    overlay.classList.add('active');
+    if (overlay) {
+        overlay.classList.add('active');
+    }
     window.cart.updateCartUI();
 }
 
@@ -258,7 +260,9 @@ function closeCartModal() {
     const overlay = document.getElementById('cartOverlay');
 
     modal.classList.remove('active');
-    overlay.classList.remove('active');
+    if (overlay) {
+        overlay.classList.remove('active');
+    }
 }
 
 // ============================================
@@ -277,6 +281,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Inicializa o carrinho
     window.cart.updateCartUI();
+
+    // Fechar modal ao clicar no overlay
+    const overlay = document.getElementById('cartOverlay');
+    if (overlay) {
+        overlay.addEventListener('click', closeCartModal);
+    }
 });
 
 // Fechar modal ao pressionar ESC
